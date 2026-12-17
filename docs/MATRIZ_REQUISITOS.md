@@ -39,7 +39,7 @@ As seis tabelas são Delta, particionadas por `_ingestion_date`, com as cinco co
 | R6 · Bronze fiel · 15 | Extended JSON canônico, SHA-256, Delta append-only e partição por data. | Confirmar política de acesso aos campos sensíveis no destino. | Seis tabelas e partições verificadas; teste de tipos BSON e schema variável. | Implementado e documentado. |
 | R7 · Schema drift e inválidos · 10 | `raw_json` preserva o documento. Lotes inválidos mantêm o JSONL e registram motivo, quantidade, execução e caminho na quarentena. | Confirmar a implantação da revisão no catálogo principal. | Nove testes unitários de validação e um `ID_INVALIDO` confirmado em Serverless isolado. | Validado em isolamento. |
 | R8 · Reconciliação e qualidade · 5 | Contagens, nulos e duplicidades por lote, anti-join por ID e hash e reconciliação acumulada persistida por execução. | Confirmar preenchimento no catálogo principal. | Dois SUCCESS com métricas persistidas no teste isolado; diagnóstico histórico comparou IDs de comments. | Validado em isolamento. |
-| Documentação · 5 | README, arquitetura, evidências, roteiro e registro inicial de contribuições. | Confirmar grupo, turma e matrículas; finalizar o PR e a apresentação. | Três saídas reais do controle e evidência complementar isolada. | Documentação técnica pronta; dados de entrega pendentes. |
+| Documentação · 5 | README, arquitetura, evidências, roteiro e registro de contribuição individual com turma e matrícula. | Finalizar e enviar o PR. | Três saídas reais do controle e evidência complementar isolada. | Arquivos de entrega preenchidos. |
 
 ## Bônus escolhidos
 
@@ -56,7 +56,7 @@ Os itens escolhidos somam 17 pontos possíveis, sujeitos ao teto de 15 do profes
 ## Fechamento da entrega
 
 1. Validar a revisão no catálogo principal após sincronizar a branch. A validação Serverless com origem sintética confirmou quarentena, reconciliação e watermark preservada em falha.
-2. Confirmar grupo, turma, matrículas e contribuições. Usar as três saídas em [docs/evidencias](evidencias/README.md) no corpo do PR e realizar a apresentação.
+2. Usar as três saídas em [docs/evidencias](evidencias/README.md) no corpo do PR. A apresentação presencial foi dispensada pelo professor, conforme orientação recebida pelo aluno.
 3. Confirmar com o responsável a revogação ou rotação de valores ativos encontrados no histórico herdado. A revisão removeu os valores do conteúdo atual, preservando o histórico.
 
 A Bronze preserva o documento inteiro conforme o enunciado. Os dados brutos continuam com acesso restrito; a saída pública contém exclusivamente contagens e metadados da execução.

@@ -4,9 +4,9 @@
 
 | Membro | Matrícula | Contribuições principais |
 | --- | --- | --- |
-| Cauã Mapurunga | A confirmar | Configuração da ingestão e da infraestrutura Bronze, MERGE idempotente e fluxo incremental parametrizado, conforme o histórico original. |
+| Cauã Mapurunga | 2652667 | Configuração da ingestão e da infraestrutura Bronze, MERGE idempotente e fluxo incremental parametrizado, conforme o histórico original. |
 
-Turma e matrícula pendentes de confirmação.
+**Turma 4 — J140 Ingestão moderna de dados**
 
 ## Detalhamento por commit
 
