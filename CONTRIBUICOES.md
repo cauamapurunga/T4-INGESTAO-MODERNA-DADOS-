@@ -1,10 +1,10 @@
 # Registro de Contribuições
 
-## Grupo: Cauã Mapurunga (individual)
+## Grupo: Cauã Mapurunga Parente Ferreira (individual)
 
 | Membro | Matrícula | Contribuições principais |
 | --- | --- | --- |
-| Cauã Mapurunga | 2652667 | Configuração da ingestão e da infraestrutura Bronze, MERGE idempotente e fluxo incremental parametrizado, conforme o histórico original. |
+| Cauã Mapurunga Parente Ferreira | 2652667 | Configuração da ingestão e da infraestrutura Bronze, MERGE idempotente e fluxo incremental parametrizado, conforme o histórico original. |
 
 **Turma 4 — J140 Ingestão moderna de dados**
 
