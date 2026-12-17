@@ -3,6 +3,12 @@
 import json
 
 
+def record_hash(raw_json):
+    from pyspark.sql import functions as F
+
+    return F.sha2(raw_json, 256)
+
+
 def landing_error(line, watermark_field):
     try:
         envelope = json.loads(line)

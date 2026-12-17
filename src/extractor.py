@@ -29,18 +29,22 @@ def extract(client, parameters, ingestion_id, landing_path, filtro=None, waterma
             return str(path), count, final
 
 
-def _stream_batch(collection, path, filtro, field, initial):
+def encode_document(document):
     options = json_util.CANONICAL_JSON_OPTIONS
+    return {
+        "_source_id": json_util.dumps(document.get("_id"), json_options=options),
+        "raw_json": json_util.dumps(document, json_options=options, sort_keys=True),
+    }
+
+
+def _stream_batch(collection, path, filtro, field, initial):
     total = 0
     final = initial
 
     with path.open("w", encoding="utf-8") as stream:
         with collection.find(filtro).batch_size(1000) as cursor:
             for document in cursor:
-                record = {
-                    "_source_id": json_util.dumps(document.get("_id"), json_options=options),
-                    "raw_json": json_util.dumps(document, json_options=options, sort_keys=True),
-                }
+                record = encode_document(document)
                 stream.write(json.dumps(record) + "\n")
                 total += 1
 
