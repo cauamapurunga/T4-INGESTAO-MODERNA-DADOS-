@@ -1,0 +1,4 @@
+landing_path: /Volumes/mflix/landing/arquivos
+control_table: mflix.control.control_ingestion_log
+secret_scope: trabalho_final
+secret_key: mongodb_uri
