@@ -14,7 +14,8 @@ flowchart TD
     Q --> LOG[("Controle Delta<br/>Métricas, erros e watermarks")]
     RECON --> LOG
     LOG -->|Fronteira de SUCCESS| EXT
-    LOG --> OBS["Consultas SQL e evidências"]
+    LOG --> OBS["Dashboard SQL e evidências"]
+    DELTA --> SILVER["Silver de filmes<br/>Versão mais recente, elenco e gêneros"]
 ```
 
 | Camada | Local | Garantia |
@@ -31,6 +32,6 @@ Um lote inválido falha antes da escrita na Bronze. Depois de um `MERGE`, a reco
 
 ## Tratamento de schema
 
-As colunas técnicas são estáveis e o documento de origem inteiro fica em `raw_json`. Essa política preserva novos campos e tipos sem migração da Bronze. Uma camada Silver pode interpretar e converter os campos necessários ao consumo, com regras explícitas para tipos divergentes. Silver, dashboard e orquestração agendada ainda são bônus pendentes.
+As colunas técnicas são estáveis e o documento de origem inteiro fica em `raw_json`. Essa política preserva novos campos e tipos sem migração da Bronze. A Silver de filmes normaliza os campos necessários ao consumo e registra valores incompatíveis em `quality_issues`. A [definição dos bônus](BONUS.md) documenta o contrato, o painel importável e as etapas de publicação do job com agenda pausada.
 
 Os resultados históricos e a execução isolada estão em [Evidências](evidencias/README.md).

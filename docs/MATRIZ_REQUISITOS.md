@@ -47,11 +47,11 @@ Na [validação final](evidencias/README.md#validação-final-no-catálogo-princ
 
 | Bônus | Estado verificado | Evidência necessária para fechar |
 | --- | --- | --- |
-| Lakeflow Jobs · +4 | A lista consultada mostrou o job anterior `pipeline_movies`. Falta um job próprio do trabalho. | Fluxo com dependências e agendamento pausado, retry, timeout e notificação. Evidência de execução em destino isolado. |
-| Silver de `movies` · +4 | `mflix.silver` vazio na consulta. | Modelo com filme, elenco e gêneros em tabelas distintas, seleção determinística de versão, conversão de wrappers BSON e testes de integridade. |
-| Observabilidade · +3 | Nenhum dashboard apareceu na lista consultada. | SQL versionado, dashboard conectado ao controle e prova de funcionamento. |
-| Testes automatizados · +3 | Três testes locais de extração passam. | Ampliar cobertura de hash, watermark, qualidade, schema drift, falhas, Silver e contrato. |
-| Data Contract · +3 | Sem contrato formal versionado. | Contrato técnico da Bronze e contrato de transformação da Silver com validação automática. |
+| Lakeflow Jobs · +4 | Bundle com tarefas dependentes, agendamento pausado, retry, timeout e notificação. | Criar o job no workspace e capturar a configuração e a execução. |
+| Silver de `movies` · +4 | Versões normalizadas em Delta, visão do filme atual e visões separadas de elenco e gêneros. Campos IMDb e Tomatoes achatados. | Executar `06_validacao_bonus` no Databricks e guardar o resultado. |
+| Observabilidade · +3 | Painel AI/BI importável com SQL versionado sobre o controle. | Importar o painel, selecionar o warehouse e conferir os indicadores calculados no ambiente. |
+| Testes automatizados · +3 | Testes locais de qualidade, transformação, configuração, hash e watermark. Notebook isolado para verificações Spark e Delta. | Guardar a saída local e a evidência do notebook `06`. |
+| Data Contract · +3 | Contrato Bronze versionado e validado em cada execução, incluindo o campo incremental. Tipos incompatíveis na Silver são sinalizados. | Mostrar a versão do contrato no log da revisão e o lote inválido segregado. |
 
 Os itens escolhidos somam 17 pontos possíveis, sujeitos ao teto de 15 do professor.
 

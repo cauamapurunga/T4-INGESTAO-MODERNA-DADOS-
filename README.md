@@ -26,6 +26,7 @@ O [diagrama detalhado](docs/ARQUITETURA.md) descreve o fluxo, as tabelas e as de
 | `src/` | Leitura da configuração, extração, validação e reconciliação |
 | `notebooks/` | Configuração, execução e inspeção de qualidade no Databricks |
 | `jobs/` | Entradas de notebook para ingestão e verificação da Bronze |
+| `contracts/`, `resources/` e `dashboards/` | Contrato versionado, definição do job e painel SQL importável |
 | `tests/` | Testes com dados sintéticos e mocks |
 
 1. Abra a branch em um Git folder do Databricks com compute Serverless e Unity Catalog. No ambiente de destino, a identidade precisa de acesso de leitura ao Atlas e de permissão para escrever no Volume e nas tabelas configuradas.
@@ -52,4 +53,4 @@ Use um ambiente isolado com dados sintéticos para reproduzir falhas e verificar
 - O Atlas compartilhado é somente leitura. A Bronze e o Landing podem conter informações sensíveis do conjunto original e exigem acesso restrito. As evidências publicadas mostram somente contagens agregadas.
 - A revisão atual processou as seis coleções no catálogo principal com `SUCCESS` e persistiu a reconciliação acumulada em todos os casos. O teste isolado em Serverless confirmou a quarentena e a preservação da watermark em falha. Os bônus são avaliados separadamente.
 
-[Rubrica e evidências por requisito](docs/MATRIZ_REQUISITOS.md) · [Evidências de execução](docs/evidencias/README.md) · [Roteiro da apresentação](docs/ROTEIRO_APRESENTACAO.md)
+[Rubrica e evidências por requisito](docs/MATRIZ_REQUISITOS.md) · [Evidências de execução](docs/evidencias/README.md) · [Bônus e implantação](docs/BONUS.md) · [Roteiro da apresentação](docs/ROTEIRO_APRESENTACAO.md)
