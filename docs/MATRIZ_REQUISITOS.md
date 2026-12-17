@@ -18,7 +18,9 @@ Consultas somente leitura em notebook separado do Git folder, no Databricks Free
 | `embedded_movies` | `full` | 1.500 | 1.500 | 1.500 |
 | **Total** | | **77.118** | **77.115** | **77.115** |
 
-As seis tabelas são Delta, particionadas por `_ingestion_date`, com as cinco colunas de R4. No momento da consulta, cada uma tinha tantos pares distintos de ID e hash quanto linhas. A tabela de controle tinha 10 registros `SUCCESS`, as cinco novas colunas de qualidade e zero linhas com `qtd_preparada` preenchida. A qualidade incorporada ao notebook `03` segue pendente de execução ponta a ponta.
+As seis tabelas são Delta, particionadas por `_ingestion_date`, com as cinco colunas de R4. No diagnóstico inicial, cada uma tinha tantos pares distintos de ID e hash quanto linhas e o controle tinha 10 registros históricos `SUCCESS`.
+
+Na [validação final](evidencias/README.md#validação-final-no-catálogo-principal), os notebooks `03` e `04` retornaram `SUCCESS` nas seis coleções. O controle registrou a reconciliação acumulada e o Landing em cada execução, e a origem e a Bronze terminaram com 77.118 registros cada.
 
 ### Incidente em `comments`
 
@@ -31,14 +33,14 @@ As seis tabelas são Delta, particionadas por `_ingestion_date`, com as cinco co
 
 | Critério | Arquivo e estado atual | Alteração ou validação necessária | Teste e evidência | Status |
 | --- | --- | --- | --- | --- |
-| R1 · Pipeline genérica · 15 | Configuração YAML e JSON, módulos e notebooks genéricos, entradas em `jobs/`. | Executar a revisão na configuração definitiva. | Cargas históricas para as seis coleções, configuração validada e teste em Serverless. | Implementado. Execução integrada com Atlas pendente. |
+| R1 · Pipeline genérica · 15 | Configuração YAML e JSON, módulos e notebooks genéricos, entradas em `jobs/`. | Os pontos de entrada de jobs ainda não foram testados num job agendado. | Os notebooks processaram as seis coleções no catálogo principal. | Fluxo integrado verificado com Atlas. |
 | R2 · Eficiência · 15 | Lotes de 1.000, leitura linha a linha, conexão reutilizada, retry com backoff, filtro incremental e projeção de ID na reconciliação. | Validar desempenho no volume real da revisão atual. | Testes locais do extrator e justificativas no README. | Implementado e documentado. |
 | R3 · Incremental e idempotência · 15 | Watermark de SUCCESS, `date > watermark`, MERGE append-only por ID e hash. | Cobrir empate, evento atrasado e falha após o MERGE. | Três cenários no histórico e reexecução sintética com 0 lidos e 0 gravados. | Validado nos cenários demonstrados. |
-| R4 · Rastreabilidade · 10 | Cinco colunas Bronze, timestamp UTC, UUID e arquivo Landing no log. | Conferir linhagem da revisão nas seis coleções em conjunto. | Colunas confirmadas no Databricks e caminho completo exercitado no teste isolado. | Verificado em catálogo e em teste isolado. |
-| R5 · Controle · 10 | Log Delta por coleção com métricas, parâmetros, status e resultados de validação. | Verificar evolução aditiva no catálogo principal e o caso de interrupção após o MERGE. | Dez SUCCESS históricos, dois SUCCESS e um FAILED com watermark preservada no schema isolado. | Validado para SUCCESS e FAILED. |
+| R4 · Rastreabilidade · 10 | Cinco colunas Bronze, timestamp UTC, UUID e arquivo Landing no log. | — | Cinco colunas confirmadas no Databricks e o arquivo registrado no log para cada uma das seis coleções. | Verificado no catálogo principal. |
+| R5 · Controle · 10 | Log Delta por coleção com métricas, parâmetros, status e resultados de validação. | O caso de interrupção após o MERGE ainda não foi reproduzido. | Dez SUCCESS históricos, seis SUCCESS na rodada final e um FAILED com watermark preservada no schema isolado. | Validado para SUCCESS e FAILED. |
 | R6 · Bronze fiel · 15 | Extended JSON canônico, SHA-256, Delta append-only e partição por data. | Confirmar política de acesso aos campos sensíveis no destino. | Seis tabelas e partições verificadas; teste de tipos BSON e schema variável. | Implementado e documentado. |
-| R7 · Schema drift e inválidos · 10 | `raw_json` preserva o documento. Lotes inválidos mantêm o JSONL e registram motivo, quantidade, execução e caminho na quarentena. | Confirmar a implantação da revisão no catálogo principal. | Nove testes unitários de validação e um `ID_INVALIDO` confirmado em Serverless isolado. | Validado em isolamento. |
-| R8 · Reconciliação e qualidade · 5 | Contagens, nulos e duplicidades por lote, anti-join por ID e hash e reconciliação acumulada persistida por execução. | Confirmar preenchimento no catálogo principal. | Dois SUCCESS com métricas persistidas no teste isolado; diagnóstico histórico comparou IDs de comments. | Validado em isolamento. |
+| R7 · Schema drift e inválidos · 10 | `raw_json` preserva o documento. Lotes inválidos mantêm o JSONL e registram motivo, quantidade, execução e caminho na quarentena. | A validação de erro usa o schema isolado. | Nove testes unitários e um `ID_INVALIDO` confirmado em Serverless isolado. | Quarentena verificada. |
+| R8 · Reconciliação e qualidade · 5 | Contagens, nulos e duplicidades por lote, anti-join por ID e hash e reconciliação acumulada persistida por execução. | — | Seis SUCCESS com métricas persistidas no catálogo principal e zero divergências de IDs. | Verificado no catálogo principal. |
 | Documentação · 5 | README, arquitetura, evidências, roteiro e registro de contribuição individual com turma e matrícula. | Finalizar e enviar o PR. | Três saídas reais do controle e evidência complementar isolada. | Arquivos de entrega preenchidos. |
 
 ## Bônus escolhidos
@@ -55,9 +57,8 @@ Os itens escolhidos somam 17 pontos possíveis, sujeitos ao teto de 15 do profes
 
 ## Fechamento da entrega
 
-1. Validar a revisão no catálogo principal após sincronizar a branch. A validação Serverless com origem sintética confirmou quarentena, reconciliação e watermark preservada em falha.
-2. Usar as três saídas em [docs/evidencias](evidencias/README.md) no corpo do PR. A apresentação presencial foi dispensada pelo professor, conforme orientação recebida pelo aluno.
-3. Confirmar com o responsável a revogação ou rotação de valores ativos encontrados no histórico herdado. A revisão removeu os valores do conteúdo atual, preservando o histórico.
+1. Usar as três saídas em [docs/evidencias](evidencias/README.md) no corpo do PR. A apresentação presencial foi dispensada pelo professor, conforme orientação recebida pelo aluno.
+2. Confirmar com o responsável a revogação ou rotação de valores ativos encontrados no histórico herdado. A revisão removeu os valores do conteúdo atual, preservando o histórico.
 
 A Bronze preserva o documento inteiro conforme o enunciado. Os dados brutos continuam com acesso restrito; a saída pública contém exclusivamente contagens e metadados da execução.
 

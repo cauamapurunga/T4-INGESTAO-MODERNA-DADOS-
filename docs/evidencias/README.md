@@ -30,4 +30,20 @@ Teste separado executado em Databricks Serverless no schema `mflix.validacao_t4_
 | Watermark no erro | Valor inicial igual ao final |
 | Reconciliação acumulada | Métricas preenchidas nas 2 execuções bem-sucedidas |
 
-A validação isolada cobre os novos caminhos de qualidade. As três evidências com Atlas são anteriores à revisão atual.
+A validação isolada cobriu o caminho de erro da revisão atual. As três saídas acima registram os cenários históricos exigidos pelo professor.
+
+## Validação final no catálogo principal
+
+Execução dos notebooks `03_ingestao_bronze` e `04_validacao_qualidade` em 17/12/2026. Os registros da rodada ficaram entre 16:57:06 e 16:58:46 UTC. As três cargas históricas permanecem nas evidências anteriores.
+
+| Coleção | Lidos na execução | Novos na Bronze | Origem acumulada | Bronze acumulada | Status |
+| --- | ---: | ---: | ---: | ---: | --- |
+| movies | 23.539 | 0 | 23.539 | 23.539 | SUCCESS |
+| comments | 3 | 3 | 50.329 | 50.329 | SUCCESS |
+| users | 185 | 0 | 185 | 185 | SUCCESS |
+| theaters | 1.564 | 0 | 1.564 | 1.564 | SUCCESS |
+| sessions | 1 | 0 | 1 | 1 | SUCCESS |
+| embedded_movies | 1.500 | 0 | 1.500 | 1.500 | SUCCESS |
+| **Total** | **26.792** | **3** | **77.118** | **77.118** | |
+
+O log gravou a reconciliação e o arquivo de Landing para as seis coleções. Em todas elas, houve zero IDs ausentes em cada direção, zero chaves nulas e zero pares duplicados. A watermark de `comments` avançou de `2026-12-17T03:27:32.652+00:00` para `2026-12-17T03:29:16.744+00:00`. Os três IDs que estavam pendentes foram absorvidos pela carga incremental regular.
