@@ -51,6 +51,6 @@ Use um ambiente isolado com dados sintéticos para reproduzir falhas e verificar
 - O incremental usa a fronteira estrita `date > watermark`. Eventos inseridos depois com o mesmo timestamp ou datas mais antigas podem ficar fora da carga normal. A reconciliação evidencia a diferença. Uma recuperação retroativa requer análise e execução controlada.
 - As contagens acumuladas são medidas em tabelas distintas, em momentos distintos. A comparação de IDs usa memória proporcional ao número de chaves e funciona para o volume acadêmico.
 - O Atlas compartilhado é somente leitura. A Bronze e o Landing podem conter informações sensíveis do conjunto original e exigem acesso restrito. As evidências publicadas mostram somente contagens agregadas.
-- A revisão atual processou as seis coleções no catálogo principal com `SUCCESS` e persistiu a reconciliação acumulada em todos os casos. O teste isolado em Serverless confirmou a quarentena e a preservação da watermark em falha. Os bônus são avaliados separadamente.
+- A ingestão processou as seis coleções no catálogo principal com `SUCCESS` e persistiu a reconciliação acumulada em todos os casos. O teste isolado em Serverless confirmou a quarentena e a preservação da watermark em falha. A [validação dos bônus](docs/BONUS.md) inclui a execução da Silver e das consultas do dashboard no workspace.
 
 [Rubrica e evidências por requisito](docs/MATRIZ_REQUISITOS.md) · [Evidências de execução](docs/evidencias/README.md) · [Bônus e implantação](docs/BONUS.md) · [Roteiro da apresentação](docs/ROTEIRO_APRESENTACAO.md)

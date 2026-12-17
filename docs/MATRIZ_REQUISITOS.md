@@ -47,13 +47,13 @@ Na [validação final](evidencias/README.md#validação-final-no-catálogo-princ
 
 | Bônus | Estado verificado | Evidência necessária para fechar |
 | --- | --- | --- |
-| Lakeflow Jobs · +4 | Bundle com tarefas dependentes, agendamento pausado, retry, timeout e notificação. | Criar o job no workspace e capturar a configuração e a execução. |
-| Silver de `movies` · +4 | Versões normalizadas em Delta, visão do filme atual e visões separadas de elenco e gêneros. Campos IMDb e Tomatoes achatados. | Executar `06_validacao_bonus` no Databricks e guardar o resultado. |
-| Observabilidade · +3 | Painel AI/BI importável com SQL versionado sobre o controle. | Importar o painel, selecionar o warehouse e conferir os indicadores calculados no ambiente. |
-| Testes automatizados · +3 | Testes locais de qualidade, transformação, configuração, hash e watermark. Notebook isolado para verificações Spark e Delta. | Guardar a saída local e a evidência do notebook `06`. |
-| Data Contract · +3 | Contrato Bronze versionado e validado em cada execução, incluindo o campo incremental. Tipos incompatíveis na Silver são sinalizados. | Mostrar a versão do contrato no log da revisão e o lote inválido segregado. |
+| Lakeflow Jobs · +4 | Job criado, com dependências, agendamento pausado, retry, timeout e notificação. | Configuração conferida pela API. |
+| Silver de `movies` · +4 | Versões normalizadas em Delta, visão do filme atual e visões separadas de elenco e gêneros. Campos IMDb e Tomatoes achatados. | 23.539 filmes e zero IDs da Bronze ausentes na Silver. |
+| Observabilidade · +3 | Dashboard AI/BI criado com seis painéis, sobre SQL versionado. | Três consultas executadas no SQL warehouse do workspace. |
+| Testes automatizados · +3 | Testes de qualidade, transformação, configuração, hash e watermark. | 20 testes locais e teste isolado Spark/Delta concluídos com sucesso. |
+| Data Contract · +3 | Contrato Bronze versionado e validado em cada execução, incluindo o campo incremental. Tipos incompatíveis na Silver são sinalizados. | Seis configurações exercitadas no Databricks. Versão e watermark divergentes rejeitadas nos testes locais. |
 
-Os itens escolhidos somam 17 pontos possíveis, sujeitos ao teto de 15 do professor.
+Os itens escolhidos somam 17 pontos possíveis, sujeitos ao teto de 15 do professor. Consulte [as evidências e os passos de execução](BONUS.md).
 
 ## Fechamento da entrega
 

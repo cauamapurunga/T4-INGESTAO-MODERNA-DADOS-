@@ -1,14 +1,29 @@
 # Bônus do trabalho
 
-Os cinco itens abaixo somam 17 pontos na rubrica e estão sujeitos ao teto de 15. O repositório inclui os artefatos e seus testes locais. A execução do teste isolado, a criação do job e a importação do dashboard no workspace produzem evidências distintas.
+Os cinco itens abaixo somam 17 pontos na rubrica e estão sujeitos ao teto de 15. As verificações foram realizadas no Databricks Free Edition em 17/12/2026. O job foi criado com agenda pausada e o painel foi salvo como rascunho nativo no workspace.
 
-| Item | Entrega | Evidência de encerramento |
+| Item | Entrega | Evidência verificada |
 | --- | --- | --- |
-| Silver de filmes (+4) | `src/silver.py` e notebook `05_silver_movies` | Notebook `06_validacao_bonus` verifica a versão mais recente, elenco, gêneros, contrato e reexecução |
-| Orquestração (+4) | Bundle `databricks.yml` e `resources/ingestion.job.yml` | Job visível em Lakeflow Jobs, com as três tarefas, política de retry, agenda pausada e notificação |
-| Observabilidade (+3) | `dashboards/Observabilidade-Mflix.lvdash.json` e três consultas SQL versionadas | Dashboard importado em um SQL warehouse do workspace, com as consultas renderizadas |
-| Testes (+3) | `tests/`, incluindo normalização, hash, watermark e contrato | Saída de `python -m pytest -q` e execução das verificações Spark no notebook isolado |
-| Data contract (+3) | `contracts/bronze.json`, `src/contracts.py` e notebook `03` | Conferência de configuração e watermark automática, antes da escrita, com lote inválido encaminhado à quarentena |
+| Silver de filmes (+4) | `src/silver.py` e notebook `05_silver_movies` | Execução bem-sucedida sobre a Bronze real e contagens conferidas por SQL |
+| Orquestração (+4) | Bundle `databricks.yml` e `resources/ingestion.job.yml` | Job criado com três tarefas, dependências, retry, agenda pausada e notificação conferidos pela API |
+| Observabilidade (+3) | `dashboards/Observabilidade-Mflix.lvdash.json` e três consultas SQL versionadas | Dashboard criado com seis painéis. As três consultas rodaram no warehouse com dados reais do controle |
+| Testes (+3) | `tests/`, incluindo normalização, hash, watermark e contrato | 20 testes locais e uma execução Spark/Delta isolada bem-sucedida |
+| Data contract (+3) | `contracts/bronze.json`, `src/contracts.py` e notebook `03` | Validação das seis configurações no notebook isolado e teste local de rejeição de versão e campo de watermark divergentes |
+
+## Evidências verificadas no workspace
+
+| Medição | Resultado |
+| --- | ---: |
+| IDs distintos de filmes na Bronze | 23.539 |
+| Filmes na Silver | 23.539 |
+| IDs da Bronze ausentes na Silver | 0 |
+| Linhas em `movie_cast` | 90.953 |
+| Linhas em `movie_genres` | 49.781 |
+| Teste isolado após duas publicações | 2 filmes, 2 versões, 2 linhas de elenco e 2 de gêneros |
+
+O job do trabalho apareceu em Lakeflow Jobs com sequência Bronze → validação → Silver, agenda diária às 08h pausada, concorrência máxima de 1, dois retries de ingestão e notificação de falha. A Bronze principal já tinha sido validada pelos notebooks operacionais. A Silver foi executada separadamente, com leitura da Bronze e criação de objetos novos no schema Silver. O job agendado ficou pausado.
+
+Na verificação do painel, o log tinha 16 execuções por coleção, com 103.910 documentos lidos, 77.121 gravados, duração média de 10,24 s e taxa de falha de 0%. As contagens são agregadas do histórico do log e incluem leituras de reprocessamento.
 
 ## Executar a verificação isolada
 
@@ -16,7 +31,7 @@ No Git folder atualizado, selecione compute Serverless e execute `notebooks/06_v
 
 ## Publicar a Silver de filmes
 
-O notebook `05_silver_movies` lê apenas a Bronze. A publicação padrão tem como destino `mflix.silver`; os parâmetros `source_bronze` e `silver_schema` permitem validar outro destino. Use o notebook isolado para testes. A execução no schema oficial depende da autorização para publicar a Silver.
+O notebook `05_silver_movies` lê apenas a Bronze. A publicação padrão tem como destino `mflix.silver`; os parâmetros `source_bronze` e `silver_schema` permitem validar outro destino. Use o notebook isolado para testes.
 
 | Objeto | Grão |
 | --- | --- |
@@ -25,7 +40,7 @@ O notebook `05_silver_movies` lê apenas a Bronze. A publicação padrão tem co
 | `movie_cast` | Um membro de elenco por filme e nome |
 | `movie_genres` | Um gênero por filme e gênero |
 
-Campos `imdb` e `tomatoes` são achatados. Números BSON e strings numéricas válidas são convertidos para inteiro ou decimal binário. Campos ausentes ficam nulos e arrays ausentes ficam vazios. Valores incompatíveis são registrados em `quality_issues`; o JSON canônico permanece na Bronze. A fonte de normalização é a versão mais recente **registrada na Bronze**, de acordo com a data de ingestão Delta.
+Campos `imdb` e `tomatoes` são achatados. Números BSON e strings numéricas válidas são convertidos para inteiro ou número de precisão dupla, conforme o campo. Campos ausentes ficam nulos e arrays ausentes ficam vazios. Valores incompatíveis são registrados em `quality_issues`; o JSON canônico permanece na Bronze. A fonte de normalização é a versão mais recente **registrada na Bronze**, de acordo com a data de ingestão Delta.
 
 ## Criar e validar o job
 
