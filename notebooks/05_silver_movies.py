@@ -3,6 +3,14 @@
 
 # COMMAND ----------
 
+import sys
+from pathlib import Path
+
+project = Path.cwd()
+if not (project / "src").is_dir():
+    project = project.parent
+sys.path.insert(0, str(project))
+
 from src.config import load_collections, load_settings
 from src.silver import publish_movies
 
