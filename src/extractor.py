@@ -38,7 +38,7 @@ def _stream_batch(collection, path, filtro, field, initial):
         with collection.find(filtro).batch_size(1000) as cursor:
             for document in cursor:
                 record = {
-                    "_source_id": json_util.dumps(document["_id"], json_options=options),
+                    "_source_id": json_util.dumps(document.get("_id"), json_options=options),
                     "raw_json": json_util.dumps(document, json_options=options, sort_keys=True),
                 }
                 stream.write(json.dumps(record) + "\n")
